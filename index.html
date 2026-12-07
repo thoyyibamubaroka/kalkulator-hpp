@@ -222,7 +222,7 @@ Cara menghitung
 Terhubung ke Supabase Cloud. Setiap perubahan otomatis muncul di HP dan Laptop secara bersamaan.
 (async function () {
 const SUPABASE_URL = 'https://ewujbkrykazxngxvvgcn.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_pV_nQUsNk9rckVLSU1NP5Q_nrXm5yEA';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3dWpia3J5a2F6eG5neHZ2Z2NuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NjkwMDEsImV4cCI6MjExMjE0NTAwMX0.YPEMXw5vnmuDZLJuusSFGMjtZRMY06iMf6XAuwuXN34';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]; }); };
