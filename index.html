@@ -3,28 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Kalkulator HPP sayur Thoyyiba Mubaroka, Kudus.">
+<meta name="description" content="Kalkulator HPP sayur dengan susut, biaya per kg, dan markup minimum per jenis. Thoyyiba Mubaroka, Kudus.">
 <link rel="icon" href="logo.png.jpeg" type="image/jpeg">
 <title>Kalkulator HPP Sayur - Thoyyiba Mubaroka</title>
-<link rel="stylesheet" href="https://googleapis.com">
-<script src="https://unpkg.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <style>
 :root {
+  color-scheme: light;
   --bg: #F2F6F1; --surface: #FFFFFF; --surface2: #E8EFE7; --fg: #17231B; --muted: #566A5C;
   --line: #D3DED2; --accent: #1F6B45; --accent-fg: #FFFFFF; --good: #1F6B45; --good-bg: #DDEFE3;
   --warn: #9A5208; --warn-bg: #FBEED6; --bad: #B3261E; --bad-bg: #FBE3E0;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.5; padding: 24px 16px 40px; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding: 24px 16px 40px;
+}
 .wrap { max-width: 1080px; margin: 0 auto; }
 .brand { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
 .brand-left { display: flex; align-items: center; gap: 14px; }
-.brand img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--surface2); }
-.brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; margin: 0; }
+.brand img { width: 72px; height: 72px; border-radius: 50%; flex: 0 0 auto; object-fit: cover; background: var(--surface2); }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.15; margin: 0; }
 .brand-addr { color: var(--muted); font-size: 0.85rem; margin: 3px 0 0; }
 .sync-badge { font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--good-bg); color: var(--good); }
 .sync-badge.off { background: var(--warn-bg); color: var(--warn); }
-h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.85rem; margin: 0 0 6px; }
+h1 { font-family: var(--font-display); font-size: 1.9rem; margin: 0 0 6px; }
 h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin: 0 0 12px; }
 .lead { color: var(--muted); margin: 0 0 20px; }
 .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
@@ -41,12 +47,15 @@ h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin: 0 0 1
 label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
 .hint { font-size: 0.78rem; color: var(--muted); margin: 2px 0 0; }
 input, select, button { font: inherit; color: var(--fg); }
-input[type="number"], input[type="text"], select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; width: 100%; }
+input[type="number"], input[type="text"], select {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; width: 100%;
+}
 .group { display: flex; gap: 8px; }
 .group input { flex: 1; }
 .group select { width: auto; }
 button { cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--surface2); padding: 9px 14px; font-weight: 600; }
 button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button.primary:disabled { opacity: 0.6; cursor: not-allowed; }
 button.ghost { background: transparent; }
 button.icon { padding: 8px 11px; color: var(--muted); }
 .cost-row, .jenis-row { display: grid; grid-template-columns: 1.3fr 0.9fr 0.9fr auto; gap: 8px; margin-bottom: 8px; }
@@ -55,7 +64,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--accent); padding-block
 .err { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 10px 12px; font-weight: 500; }
 .hero { background: var(--accent); color: var(--accent-fg); border-radius: 10px; padding: 16px 18px; }
 .hero .k { font-size: 0.8rem; opacity: 0.85; }
-.hero .v { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.2rem; line-height: 1.1; margin-top: 2px; }
+.hero .v { font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; line-height: 1.1; margin-top: 2px; }
 .hero .u { font-size: 0.95rem; opacity: 0.9; }
 .banner { border-radius: 8px; padding: 10px 12px; font-weight: 500; margin-top: 12px; }
 .banner.good { background: var(--good-bg); color: var(--good); }
@@ -88,8 +97,10 @@ tr.base td { background: var(--surface2); font-weight: 600; }
     </div>
     <div id="syncStatus" class="sync-badge off">Menghubungkan Cloud...</div>
   </header>
+
   <h1>Kalkulator HPP Sayur</h1>
   <p class="lead">Hitung harga pokok per satuan jual setelah susut dan biaya, lalu tentukan harga jual minimum untuk tiap jenis sayur.</p>
+
   <div class="grid">
     <div>
       <div class="panel">
@@ -108,20 +119,29 @@ tr.base td { background: var(--surface2); font-weight: 600; }
             </div>
           </details>
         </div>
+
         <div class="sec">
           <h2>2. Pembelian</h2>
           <div class="field">
             <label for="harga">Harga beli (Rp)</label>
             <div class="group">
               <input type="number" id="harga" min="0" step="any" value="5000">
-              <select id="hUnit"><option value="kg">per kg</option><option value="gram">per gram</option><option value="biji">per biji</option></select>
+              <select id="hUnit">
+                <option value="kg">per kg</option>
+                <option value="gram">per gram</option>
+                <option value="biji">per biji</option>
+              </select>
             </div>
           </div>
           <div class="field">
             <label for="qty">Jumlah yang dibeli</label>
             <div class="group">
               <input type="number" id="qty" min="0" step="any" value="100">
-              <select id="qUnit"><option value="kg">kg</option><option value="gram">gram</option><option value="biji">biji</option></select>
+              <select id="qUnit">
+                <option value="kg">kg</option>
+                <option value="gram">gram</option>
+                <option value="biji">biji</option>
+              </select>
             </div>
           </div>
           <div class="field" id="gpbField" hidden>
@@ -135,17 +155,22 @@ tr.base td { background: var(--surface2); font-weight: 600; }
             <p class="hint">Bagian yang layu, busuk, atau terbuang sehingga tidak bisa dijual.</p>
           </div>
         </div>
+
         <div class="sec">
           <h2>3. Biaya tambahan</h2>
           <div id="biayaList"></div>
           <button type="button" id="addBiaya" class="ghost">+ Tambah biaya</button>
         </div>
+
         <div class="sec">
           <h2>4. Harga jual</h2>
           <div class="row2">
             <div class="field">
               <label for="mode">Cara hitung</label>
-              <select id="mode"><option value="markup">Markup (di atas HPP)</option><option value="margin">Margin (dari harga jual)</option></select>
+              <select id="mode">
+                <option value="markup">Markup (di atas HPP)</option>
+                <option value="margin">Margin (dari harga jual)</option>
+              </select>
             </div>
             <div class="field">
               <label for="markup" id="markupLbl">Markup minimum (%)</label>
@@ -155,11 +180,22 @@ tr.base td { background: var(--surface2); font-weight: 600; }
           <div class="row2" style="margin-top:12px">
             <div class="field">
               <label for="jUnit">Dijual per</label>
-              <select id="jUnit"><option value="kg">kg</option><option value="ons">100 gram</option><option value="gram">gram</option><option value="biji">biji</option></select>
+              <select id="jUnit">
+                <option value="kg">kg</option>
+                <option value="ons">100 gram</option>
+                <option value="gram">gram</option>
+                <option value="biji">biji</option>
+              </select>
             </div>
             <div class="field">
               <label for="step">Pembulatan harga ke atas</label>
-              <select id="step"><option value="0">Tanpa pembulatan</option><option value="1">Rp1</option><option value="100" selected>Rp100</option><option value="500">Rp500</option><option value="1000">Rp1.000</option></select>
+              <select id="step">
+                <option value="0">Tanpa pembulatan</option>
+                <option value="1">Rp1</option>
+                <option value="100" selected>Rp100</option>
+                <option value="500">Rp500</option>
+                <option value="1000">Rp1.000</option>
+              </select>
             </div>
           </div>
           <div class="field">
@@ -169,6 +205,7 @@ tr.base td { background: var(--surface2); font-weight: 600; }
         </div>
       </div>
     </div>
+
     <div>
       <div class="panel" id="result">
         <div id="errBox" class="err" hidden></div>
@@ -206,7 +243,7 @@ tr.base td { background: var(--surface2); font-weight: 600; }
 
 <script>
 (async function () {
-  const SUPABASE_URL = 'https://supabase.co';
+  const SUPABASE_URL = 'https://ewujbkrykazxngxvvgcn.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3dWpia3J5a2F6eG5neHZ2Z2NuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NjkwMDEsImV4cCI6MjExMjE0NTAwMX0.YPEMXw5vnmuDZLJuusSFGMjtZRMY06iMf6XAuwuXN34';
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -371,48 +408,65 @@ tr.base td { background: var(--surface2); font-weight: 600; }
     if (inp.plan > 0) {
       b.hidden = false;
       if (inp.plan < r.hpp) { b.className = 'banner bad'; b.textContent = `Rugi. Harga rencana di bawah HPP ${rp(r.hpp)}.`; }
-else if (inp.plan < r.minR) { b.className = 'banner warn'; b.textContent = Untung tipis, di bawah harga minimum ${rp(r.minR)}.; }
-else { b.className = 'banner good'; b.textContent = 'Aman. Harga rencana memenuhi harga minimum.'; }
-} else b.hidden = true;
-$('kv').innerHTML =  <dt>HPP per ${su}</dt><dd>${rp(r.hpp)}</dd> <dt>Laba per ${su}</dt><dd>${rp(r.laba)}</dd> <dt>Margin aktual</dt><dd>${nf2.format(r.marginAktual * 100)}%</dd> <dt>Laba total bila terjual semua</dt><dd>${rp(r.labaTotal)}</dd> <dt>Titik impas</dt><dd>${r.impas > r.layak ? 'Tidak balik modal' : nf2.format(r.impas) + ' ' + su}</dd> <div class="sep"></div> <dt>Jumlah layak jual</dt><dd>${nf2.format(r.layak)} ${su}</dd> <dt>Total biaya</dt><dd>${rp(r.totalBiaya)}</dd>;
-$('sensBody').innerHTML = [0, 5, 10, 15, 20].map(d => {
-const x = calc(inp, inp.susut + d);
-if (x.err) return '';
-return <tr class="${d === 0 ? 'base' : ''}"><td>${nf2.format(inp.susut + d)}%</td><td>${rp(x.hpp)}</td><td>${rp(x.minR)}</td><td>${d ? '+' + rp(x.minR - r.minR) : '–'}</td></tr>;
-}).join('');
-}
-function renderSaved() {
-const box = $('savedBox');
-if (!saved.length) { box.innerHTML = 'Belum ada data tersimpan.'; return; }
-box.innerHTML = <div class="tbl"><table><thead><tr><th>Jenis</th><th>Susut</th><th>HPP</th><th>Harga min.</th><th></th></tr></thead><tbody> +
-saved.map(s => <tr><td>${esc(s.nama)}<div class="hint">${esc(s.tgl)} · per ${esc(s.unit)}</div></td><td>${nf2.format(s.susut)}%</td><td>${rp(s.hpp)}</td><td>${rp(s.min)}</td><td><button type="button" class="ghost icon" data-id="${s.id}">×</button></td></tr>).join('') +
-</tbody></table></div><div class="actions"><button type="button" class="ghost" id="clearSaved">Kosongkan daftar</button></div>;
-box.querySelectorAll('[data-id]').forEach(btn => btn.addEventListener('click', () => sb.from('hpp_saved').delete().eq('id', btn.dataset.id)));
-$('clearSaved').addEventListener('click', () => confirm('Hapus semua data di Cloud?') && sb.from('hpp_saved').delete().neq('id', 0));
-}
-$('saveBtn').addEventListener('click', async () => {
-if (!last) return;
-$('saveBtn').disabled = true; $('saveBtn').textContent = 'Menyimpan...';
-const sel = $('jenis');
-const nama = sel.value ? sel.options[sel.selectedIndex].text : 'Manual';
-const tgl = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-await sb.from('hpp_saved').insert([{ nama, tgl, susut: +$('susut').value || 0, unit: SELL[$('jUnit').value], hpp: last.hpp, min: last.minR }]);
-$('saveBtn').disabled = false; $('saveBtn').textContent = 'Simpan ke Cloud';
-});
-$('jenis').addEventListener('change', () => {
-const j = jenis.find(x => String(x.id) === String($('jenis').value));
-if (j) { $('susut').value = j.susut; $('markup').value = j.markup; }
-update();
-});
-$('addJenis').addEventListener('click', () => sb.from('hpp_jenis').insert([{ kode: uid(), nama: 'Jenis baru', susut: 10, markup: 20 }]));
-$('addBiaya').addEventListener('click', () => { biaya.push({ id: uid(), label: 'Biaya lain', amount: 0, basis: 'batch' }); renderBiaya(); });
-$('qUnit').addEventListener('change', () => { renderBiaya(); update(); });
-['harga', 'hUnit', 'qty', 'gpb', 'susut', 'mode', 'markup', 'jUnit', 'step', 'plan'].forEach(id => {
-$(id).addEventListener('input', update);
-$(id).addEventListener('change', update);
-});
-renderBiaya();
-update();
-await loadJenis();
-await loadSaved();
+      else if (inp.plan < r.minR) { b.className = 'banner warn'; b.textContent = `Untung tipis, di bawah harga minimum ${rp(r.minR)}.`; }
+      else { b.className = 'banner good'; b.textContent = 'Aman. Harga rencana memenuhi harga minimum.'; }
+    } else b.hidden = true;
+
+    $('kv').innerHTML = `
+      <dt>HPP per ${su}</dt><dd>${rp(r.hpp)}</dd>
+      <dt>Laba per ${su}</dt><dd>${rp(r.laba)}</dd>
+      <dt>Margin aktual</dt><dd>${nf2.format(r.marginAktual * 100)}%</dd>
+      <dt>Laba total bila terjual semua</dt><dd>${rp(r.labaTotal)}</dd>
+      <dt>Titik impas</dt><dd>${r.impas > r.layak ? 'Tidak balik modal' : nf2.format(r.impas) + ' ' + su}</dd>
+      <div class="sep"></div>
+      <dt>Jumlah layak jual</dt><dd>${nf2.format(r.layak)} ${su}</dd>
+      <dt>Total biaya</dt><dd>${rp(r.totalBiaya)}</dd>`;
+
+    $('sensBody').innerHTML = [0, 5, 10, 15, 20].map(d => {
+      const x = calc(inp, inp.susut + d);
+      if (x.err) return '';
+      return `<tr class="${d === 0 ? 'base' : ''}"><td>${nf2.format(inp.susut + d)}%</td><td>${rp(x.hpp)}</td><td>${rp(x.minR)}</td><td>${d ? '+' + rp(x.minR - r.minR) : '–'}</td></tr>`;
+    }).join('');
+  }
+
+  function renderSaved() {
+    const box = $('savedBox');
+    if (!saved.length) { box.innerHTML = '<p class="empty">Belum ada data tersimpan.</p>'; return; }
+    box.innerHTML = `<div class="tbl"><table><thead><tr><th>Jenis</th><th>Susut</th><th>HPP</th><th>Harga min.</th><th></th></tr></thead><tbody>` +
+      saved.map(s => `<tr><td>${esc(s.nama)}<div class="hint">${esc(s.tgl)} · per ${esc(s.unit)}</div></td><td>${nf2.format(s.susut)}%</td><td>${rp(s.hpp)}</td><td>${rp(s.min)}</td><td><button type="button" class="ghost icon" data-id="${s.id}">×</button></td></tr>`).join('') +
+      `</tbody></table></div><div class="actions"><button type="button" class="ghost" id="clearSaved">Kosongkan daftar</button></div>`;
+    box.querySelectorAll('[data-id]').forEach(btn => btn.addEventListener('click', () => sb.from('hpp_saved').delete().eq('id', btn.dataset.id)));
+    $('clearSaved').addEventListener('click', () => confirm('Hapus semua data di Cloud?') && sb.from('hpp_saved').delete().neq('id', 0));
+  }
+
+  $('saveBtn').addEventListener('click', async () => {
+    if (!last) return;
+    $('saveBtn').disabled = true; $('saveBtn').textContent = 'Menyimpan...';
+    const sel = $('jenis');
+    const nama = sel.value ? sel.options[sel.selectedIndex].text : 'Manual';
+    const tgl = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    await sb.from('hpp_saved').insert([{ nama, tgl, susut: +$('susut').value || 0, unit: SELL[$('jUnit').value], hpp: last.hpp, min: last.minR }]);
+    $('saveBtn').disabled = false; $('saveBtn').textContent = 'Simpan ke Cloud';
+  });
+
+  $('jenis').addEventListener('change', () => {
+    const j = jenis.find(x => String(x.id) === String($('jenis').value));
+    if (j) { $('susut').value = j.susut; $('markup').value = j.markup; }
+    update();
+  });
+  $('addJenis').addEventListener('click', () => sb.from('hpp_jenis').insert([{ kode: uid(), nama: 'Jenis baru', susut: 10, markup: 20 }]));
+  $('addBiaya').addEventListener('click', () => { biaya.push({ id: uid(), label: 'Biaya lain', amount: 0, basis: 'batch' }); renderBiaya(); });
+  $('qUnit').addEventListener('change', () => { renderBiaya(); update(); });
+  ['harga', 'hUnit', 'qty', 'gpb', 'susut', 'mode', 'markup', 'jUnit', 'step', 'plan'].forEach(id => {
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+
+  renderBiaya();
+  update();
+  await loadJenis();
+  await loadSaved();
 })();
+</script>
+</body>
+</html>
