@@ -7,30 +7,24 @@
 <link rel="icon" href="logo.png.jpeg" type="image/jpeg">
 <title>Kalkulator HPP Sayur - Thoyyiba Mubaroka</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <style>
 :root {
   color-scheme: light;
   --bg: #F2F6F1; --surface: #FFFFFF; --surface2: #E8EFE7; --fg: #17231B; --muted: #566A5C;
   --line: #D3DED2; --accent: #1F6B45; --accent-fg: #FFFFFF; --good: #1F6B45; --good-bg: #DDEFE3;
   --warn: #9A5208; --warn-bg: #FBEED6; --bad: #B3261E; --bad-bg: #FBE3E0;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
-  padding: 24px 16px 40px;
-}
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Inter', system-ui, sans-serif; font-size: 15px; line-height: 1.5; padding: 24px 16px 40px; }
 .wrap { max-width: 1080px; margin: 0 auto; }
 .brand { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
 .brand-left { display: flex; align-items: center; gap: 14px; }
-.brand img { width: 72px; height: 72px; border-radius: 50%; flex: 0 0 auto; object-fit: cover; background: var(--surface2); }
-.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.15; margin: 0; }
+.brand img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--surface2); }
+.brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.15; margin: 0; }
 .brand-addr { color: var(--muted); font-size: 0.85rem; margin: 3px 0 0; }
 .sync-badge { font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--good-bg); color: var(--good); }
 .sync-badge.off { background: var(--warn-bg); color: var(--warn); }
-h1 { font-family: var(--font-display); font-size: 1.9rem; margin: 0 0 6px; }
+h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.85rem; margin: 0 0 6px; }
 h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin: 0 0 12px; }
 .lead { color: var(--muted); margin: 0 0 20px; }
 .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
@@ -47,9 +41,7 @@ h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin: 0 0 1
 label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
 .hint { font-size: 0.78rem; color: var(--muted); margin: 2px 0 0; }
 input, select, button { font: inherit; color: var(--fg); }
-input[type="number"], input[type="text"], select {
-  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; width: 100%;
-}
+input[type="number"], input[type="text"], select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; width: 100%; }
 .group { display: flex; gap: 8px; }
 .group input { flex: 1; }
 .group select { width: auto; }
@@ -64,7 +56,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--accent); padding-block
 .err { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 10px 12px; font-weight: 500; }
 .hero { background: var(--accent); color: var(--accent-fg); border-radius: 10px; padding: 16px 18px; }
 .hero .k { font-size: 0.8rem; opacity: 0.85; }
-.hero .v { font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; line-height: 1.1; margin-top: 2px; }
+.hero .v { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.2rem; line-height: 1.1; margin-top: 2px; }
 .hero .u { font-size: 0.95rem; opacity: 0.9; }
 .banner { border-radius: 8px; padding: 10px 12px; font-weight: 500; margin-top: 12px; }
 .banner.good { background: var(--good-bg); color: var(--good); }
@@ -242,10 +234,26 @@ tr.base td { background: var(--surface2); font-weight: 600; }
 </div>
 
 <script>
-(async function () {
-  const SUPABASE_URL = 'https://ewujbkrykazxngxvvgcn.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3dWpia3J5a2F6eG5neHZ2Z2NuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NjkwMDEsImV4cCI6MjExMjE0NTAwMX0.YPEMXw5vnmuDZLJuusSFGMjtZRMY06iMf6XAuwuXN34';
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+(function () {
+  const URL_BASE = 'https://ewujbkrykazxngxvvgcn.supabase.co/rest/v1';
+  const API_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3dWpia3J5a2F6eG5neHZ2Z2NuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NjkwMDEsImV4cCI6MjExMjE0NTAwMX0.YPEMXw5vnmuDZLJuusSFGMjtZRMY06iMf6XAuwuXN34';
+
+  const headers = {
+    'apikey': API_KEY,
+    'Authorization': 'Bearer ' + API_KEY,
+    'Content-Type': 'application/json',
+    'Prefer': 'return=representation'
+  };
+
+  async function api(endpoint, method, body) {
+    const opt = { method: method || 'GET', headers: headers, cache: 'no-store' };
+    if (body) opt.body = JSON.stringify(body);
+    const res = await fetch(URL_BASE + endpoint, opt);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (res.status === 204) return [];
+    const txt = await res.text();
+    return txt ? JSON.parse(txt) : [];
+  }
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -265,7 +273,7 @@ tr.base td { background: var(--surface2); font-weight: 600; }
     { kode: 'buncis', nama: 'Buncis', susut: 10, markup: 25 }
   ];
 
-  let jenis = [], saved = [], last = null, editTimers = {};
+  let jenis = [], saved = [], last = null, editTimers = {}, isEditingJenis = false;
   let biaya = [
     { id: uid(), label: 'Transportasi', amount: 50000, basis: 'batch' },
     { id: uid(), label: 'Kemasan', amount: 100, basis: 'unit' },
@@ -274,51 +282,50 @@ tr.base td { background: var(--surface2); font-weight: 600; }
   const UNIT = { kg: 'kg', gram: 'gram', biji: 'biji' };
   const SELL = { kg: 'kg', ons: '100 gram', gram: 'gram', biji: 'biji' };
 
-  async function loadJenis() {
-    const { data, error } = await sb.from('hpp_jenis').select('*').order('id', { ascending: true });
-    if (error) return;
-    if (data && data.length === 0) {
-      const { data: ins } = await sb.from('hpp_jenis').insert(DEFAULT_JENIS).select();
-      jenis = ins || [];
+  function setStatus(ok) {
+    const b = $('syncStatus');
+    if (ok) {
+      b.textContent = '● Cloud Aktif (Sinkron)';
+      b.className = 'sync-badge';
     } else {
-      jenis = data || [];
+      b.textContent = 'Menghubungkan ulang...';
+      b.className = 'sync-badge off';
     }
-    const cur = $('jenis').value;
-    $('jenis').innerHTML = '<option value="">Lainnya (isi manual)</option>' + jenis.map(j => `<option value="${esc(j.id)}">${esc(j.nama)}</option>`).join('');
-    if (cur && jenis.some(j => String(j.id) === String(cur))) {
-      $('jenis').value = cur;
-    } else if (jenis.length > 0 && !cur) {
-      $('jenis').value = jenis[0].id;
-      $('susut').value = jenis[0].susut;
-      $('markup').value = jenis[0].markup;
-    }
-    renderJenisRows();
-    update();
   }
 
-  async function loadSaved() {
-    const { data, error } = await sb.from('hpp_saved').select('*').order('id', { ascending: false });
-    if (error) {
-      $('savedBox').innerHTML = '<p class="err">Gagal memuat data Cloud.</p>';
-      return;
-    }
-    saved = data || [];
-    renderSaved();
-  }
-
-  sb.channel('hpp-realtime')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'hpp_saved' }, loadSaved)
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'hpp_jenis' }, loadJenis)
-    .subscribe(status => {
-      const b = $('syncStatus');
-      if (status === 'SUBSCRIBED') {
-        b.textContent = '● Cloud Aktif (Sinkron)';
-        b.className = 'sync-badge';
+  async function syncAll() {
+    try {
+      const jData = await api('/hpp_jenis?select=*&order=id.asc');
+      if (jData.length === 0) {
+        const ins = await api('/hpp_jenis', 'POST', DEFAULT_JENIS);
+        jenis = ins || [];
       } else {
-        b.textContent = 'Menghubungkan...';
-        b.className = 'sync-badge off';
+        jenis = jData;
       }
-    });
+
+      if (!isEditingJenis) {
+        const cur = $('jenis').value;
+        $('jenis').innerHTML = '<option value="">Lainnya (isi manual)</option>' + jenis.map(j => `<option value="${esc(j.id)}">${esc(j.nama)}</option>`).join('');
+        if (cur && jenis.some(j => String(j.id) === String(cur))) {
+          $('jenis').value = cur;
+        } else if (jenis.length > 0 && !cur) {
+          $('jenis').value = jenis[0].id;
+          $('susut').value = jenis[0].susut;
+          $('markup').value = jenis[0].markup;
+        }
+        renderJenisRows();
+        update();
+      }
+
+      const sData = await api('/hpp_saved?select=*&order=id.desc');
+      saved = sData || [];
+      renderSaved();
+      setStatus(true);
+    } catch (e) {
+      console.error(e);
+      setStatus(false);
+    }
+  }
 
   function renderJenisRows() {
     const box = $('jenisList');
@@ -328,19 +335,27 @@ tr.base td { background: var(--surface2); font-weight: 600; }
       row.className = 'jenis-row';
       row.innerHTML = `<input type="text" value="${esc(j.nama)}"><input type="number" value="${j.susut}"><input type="number" value="${j.markup}"><button type="button" class="ghost icon">×</button>`;
       const inputs = row.querySelectorAll('input');
-      inputs.forEach((inp, idx) => inp.addEventListener('input', () => {
-        if (idx === 0) j.nama = inp.value;
-        if (idx === 1) j.susut = +inp.value || 0;
-        if (idx === 2) j.markup = +inp.value || 0;
-        if (String($('jenis').value) === String(j.id)) {
-          $('susut').value = j.susut;
-          $('markup').value = j.markup;
-        }
-        update();
-        clearTimeout(editTimers[j.id]);
-        editTimers[j.id] = setTimeout(() => sb.from('hpp_jenis').update({ nama: j.nama, susut: j.susut, markup: j.markup }).eq('id', j.id), 600);
-      }));
-      row.querySelector('button').addEventListener('click', () => sb.from('hpp_jenis').delete().eq('id', j.id));
+      inputs.forEach((inp, idx) => {
+        inp.addEventListener('focus', () => { isEditingJenis = true; });
+        inp.addEventListener('blur', () => { setTimeout(() => { isEditingJenis = false; }, 1000); });
+        inp.addEventListener('input', () => {
+          if (idx === 0) j.nama = inp.value;
+          if (idx === 1) j.susut = +inp.value || 0;
+          if (idx === 2) j.markup = +inp.value || 0;
+          if (String($('jenis').value) === String(j.id)) {
+            $('susut').value = j.susut;
+            $('markup').value = j.markup;
+          }
+          update();
+          clearTimeout(editTimers[j.id]);
+          editTimers[j.id] = setTimeout(() => {
+            api('/hpp_jenis?id=eq.' + j.id, 'PATCH', { nama: j.nama, susut: j.susut, markup: j.markup }).then(syncAll);
+          }, 600);
+        });
+      });
+      row.querySelector('button').addEventListener('click', () => {
+        api('/hpp_jenis?id=eq.' + j.id, 'DELETE').then(syncAll);
+      });
       box.appendChild(row);
     });
   }
@@ -435,8 +450,18 @@ tr.base td { background: var(--surface2); font-weight: 600; }
     box.innerHTML = `<div class="tbl"><table><thead><tr><th>Jenis</th><th>Susut</th><th>HPP</th><th>Harga min.</th><th></th></tr></thead><tbody>` +
       saved.map(s => `<tr><td>${esc(s.nama)}<div class="hint">${esc(s.tgl)} · per ${esc(s.unit)}</div></td><td>${nf2.format(s.susut)}%</td><td>${rp(s.hpp)}</td><td>${rp(s.min)}</td><td><button type="button" class="ghost icon" data-id="${s.id}">×</button></td></tr>`).join('') +
       `</tbody></table></div><div class="actions"><button type="button" class="ghost" id="clearSaved">Kosongkan daftar</button></div>`;
-    box.querySelectorAll('[data-id]').forEach(btn => btn.addEventListener('click', () => sb.from('hpp_saved').delete().eq('id', btn.dataset.id)));
-    $('clearSaved').addEventListener('click', () => confirm('Hapus semua data di Cloud?') && sb.from('hpp_saved').delete().neq('id', 0));
+    box.querySelectorAll('[data-id]').forEach(btn => btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      await api('/hpp_saved?id=eq.' + btn.dataset.id, 'DELETE');
+      await syncAll();
+    }));
+    $('clearSaved').addEventListener('click', async () => {
+      if (!confirm('Hapus semua data di Cloud secara permanen?')) return;
+      $('clearSaved').disabled = true;
+      $('clearSaved').textContent = 'Menghapus...';
+      await api('/hpp_saved?id=gt.0', 'DELETE');
+      await syncAll();
+    });
   }
 
   $('saveBtn').addEventListener('click', async () => {
@@ -445,7 +470,8 @@ tr.base td { background: var(--surface2); font-weight: 600; }
     const sel = $('jenis');
     const nama = sel.value ? sel.options[sel.selectedIndex].text : 'Manual';
     const tgl = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-    await sb.from('hpp_saved').insert([{ nama, tgl, susut: +$('susut').value || 0, unit: SELL[$('jUnit').value], hpp: last.hpp, min: last.minR }]);
+    await api('/hpp_saved', 'POST', [{ nama, tgl, susut: +$('susut').value || 0, unit: SELL[$('jUnit').value], hpp: last.hpp, min: last.minR }]);
+    await syncAll();
     $('saveBtn').disabled = false; $('saveBtn').textContent = 'Simpan ke Cloud';
   });
 
@@ -454,7 +480,7 @@ tr.base td { background: var(--surface2); font-weight: 600; }
     if (j) { $('susut').value = j.susut; $('markup').value = j.markup; }
     update();
   });
-  $('addJenis').addEventListener('click', () => sb.from('hpp_jenis').insert([{ kode: uid(), nama: 'Jenis baru', susut: 10, markup: 20 }]));
+  $('addJenis').addEventListener('click', () => api('/hpp_jenis', 'POST', [{ kode: uid(), nama: 'Jenis baru', susut: 10, markup: 20 }]).then(syncAll));
   $('addBiaya').addEventListener('click', () => { biaya.push({ id: uid(), label: 'Biaya lain', amount: 0, basis: 'batch' }); renderBiaya(); });
   $('qUnit').addEventListener('change', () => { renderBiaya(); update(); });
   ['harga', 'hUnit', 'qty', 'gpb', 'susut', 'mode', 'markup', 'jUnit', 'step', 'plan'].forEach(id => {
@@ -464,8 +490,8 @@ tr.base td { background: var(--surface2); font-weight: 600; }
 
   renderBiaya();
   update();
-  await loadJenis();
-  await loadSaved();
+  syncAll();
+  setInterval(syncAll, 3000);
 })();
 </script>
 </body>
